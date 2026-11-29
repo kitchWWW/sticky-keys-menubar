@@ -11,8 +11,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let menu = NSMenu()
         menu.addItem(NSMenuItem(title: "Restart Sticky Keys", action: #selector(restartStickyKeys), keyEquivalent: ""))
         menu.addItem(.separator())
+        menu.addItem(NSMenuItem(title: "View on GitHub", action: #selector(openGitHub), keyEquivalent: ""))
         menu.addItem(NSMenuItem(title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q"))
-        for item in menu.items { item.target = item.action == #selector(restartStickyKeys) ? self : nil }
+        for item in menu.items { item.target = item.action == #selector(NSApplication.terminate(_:)) ? nil : self }
         statusItem.menu = menu
     }
 
@@ -26,6 +27,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         image.isTemplate = true
         image.accessibilityDescription = "Restart Sticky Keys"
         return image
+    }
+
+    @objc private func openGitHub() {
+        NSWorkspace.shared.open(URL(string: "https://github.com/kitchWWW/sticky-keys-menubar")!)
     }
 
     @objc private func restartStickyKeys() {
